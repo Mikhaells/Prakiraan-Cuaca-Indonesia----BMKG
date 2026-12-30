@@ -14,7 +14,7 @@ const REGENCY_URL = `https://cdn.jsdelivr.net/npm/${DATA_VERSION}/data/regencies
 const VILLAGE_URL = `https://cdn.jsdelivr.net/npm/${DATA_VERSION}/data/villages.csv`;
 
 const API = (adm4) =>
-  `https://api.bmkg.go.id/publik/prakiraan-cuaca?adm4=${encodeURIComponent(adm4)}`;
+  `https://www.bmkg.go.id/publik/cuaca/${encodeURIComponent(adm4)}`;
 
 const MAX_TRIES_PER_REGENCY = 6;
 const REQUEST_DELAY_MS = 1100;

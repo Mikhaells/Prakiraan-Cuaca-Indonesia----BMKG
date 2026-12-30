@@ -15,6 +15,12 @@ dist-ssr
 .env.*
 !.env.example
 
+# Cache & progress regenerasi data (diunduh ulang oleh scripts/generate-adm4.js)
+scripts/tmp/
+
+# Konfigurasi lokal tooling/AI
+.opencode/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

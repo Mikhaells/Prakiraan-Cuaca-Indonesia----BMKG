@@ -1,7 +1,7 @@
-const BMKG_API = "https://api.bmkg.go.id/publik/prakiraan-cuaca";
+const BMKG_API = "https://www.bmkg.go.id/publik/cuaca";
 
 export async function fetchWeather(adm4) {
-  const url = `${BMKG_API}?adm4=${encodeURIComponent(adm4)}`;
+  const url = `${BMKG_API}/${encodeURIComponent(adm4)}`;
   const res = await fetch(url);
   if (!res.ok) {
     throw new Error(`Gagal mengambil data cuaca (HTTP ${res.status})`);

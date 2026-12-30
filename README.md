@@ -108,7 +108,7 @@ Aplikasi web untuk melihat **prakiraan cuaca 3 hari ke depan** untuk **seluruh k
 | UI | [React 19](https://react.dev) | Komponen fungsi + hooks |
 | Build | [Vite 8](https://vite.dev) | Dev server & bundling |
 | Peta | [Leaflet 1.9](https://leafletjs.com) + [react-leaflet 5](https://react-leaflet.js.org) | Polygon GeoJSON, tile layer, tooltip |
-| Data cuaca | [API BMKG](https://data.bmkg.go.id/prakiraan-cuaca) | `GET /publik/prakiraan-cuaca?adm4={kode}` |
+| Data cuaca | [API BMKG](https://data.bmkg.go.id/prakiraan-cuaca) | `GET https://www.bmkg.go.id/publik/cuaca/{kode}` |
 | Data wilayah | GeoJSON + JSON statis | Disajikan dari `public/` dan `src/data/` |
 | Lint | [oxlint](https://oxc.rs/docs/guide/usage/linter) | `npm run lint` |
 | Deploy | [gh-pages](https://github.com/tschaub/gh-pages) | Build → branch `gh-pages` |
@@ -245,7 +245,7 @@ Catatan:
 
 ### Sumber data cuaca
 
-- Endpoint: `https://api.bmkg.go.id/publik/prakiraan-cuaca?adm4={kode}`
+- Endpoint: `https://www.bmkg.go.id/publik/cuaca/{kode}` (endpoint lama `https://api.bmkg.go.id/publik/prakiraan-cuaca?adm4={kode}` kini me-redirect 301 tanpa header CORS sehingga gagal di browser)
 - Respons berisi `lokasi` (provinsi, kotkab, kecamatan, desa, lat/lon) dan `data[0].cuaca`.
 - `cuaca` adalah array periode 3 jam; setiap item memuat `local_datetime`, `t`, `hu`, `ws`, `wd`, `tcc`, `vs_text`, `tp`, `weather_desc`, dan `image`.
 - Aplikasi **tidak menyimpan cache** data cuaca; setiap wilayah yang dipilih akan di-fetch ulang agar data selalu segar.
